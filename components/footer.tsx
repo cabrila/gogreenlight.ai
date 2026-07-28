@@ -22,7 +22,7 @@ export function Footer() {
                   alt="MovieLabs Industry Forum Member"
                   width={64}
                   height={64}
-                  className="h-16 w-auto opacity-70"
+                  className="partner-logo h-16 w-auto opacity-70"
                 />
               </a>
             </div>

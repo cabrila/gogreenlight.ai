@@ -62,7 +62,7 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
 
 export default function FeaturesPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="theme-light min-h-screen bg-background">
       <Header />
 
       {/* Page hero */}
