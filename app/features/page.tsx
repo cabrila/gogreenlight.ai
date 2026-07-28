@@ -1,203 +1,272 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  ArrowRight,
-  Eye,
-  Users,
-  Share2,
-  Shield,
-  Layers,
-  GitBranch,
-  FileCode,
-  Workflow,
-  Film,
-} from "lucide-react";
+import Image from "next/image";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Features | GoGreenlight",
   description:
-    "Explore the features of GoGreenlight - clarity over chaos, powerful collaboration, smart organisation, and enterprise-grade security built on the MovieLabs OMC standard.",
+    "Explore the features of GoGreenlight - consolidate fragmented talent workflows, collaborate in real time, filter with smart tags, and keep sensitive data secure and GDPR compliant.",
 };
 
-const coreFeatures = [
+const candidates = [
   {
-    icon: Eye,
-    title: "Clarity over Chaos",
-    description:
-      "Replace fragmented workflows with one clear picture on one clear platform. See everything vividly, communicate precisely, and keep your vision intact.",
+    name: "Clara Sterling",
+    status: "Active Greenlight",
+    image:
+      "https://s3-alpha-sig.figma.com/img/f407/2e42/1824f7e33db3fa066b015b73d24f7d58?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Z6a8nqF~GwFIoJVQwOU1peRygFeE~pBPjLDYxUJOQqrwddI4Xi1d5GLX6hpRKy9T9lNAUzwXZcGbhr8C0MV9vMWarsk5k~U6P-As94mR3yG5~HI0yUndKa81Azud9kI27uoBP-~nl8Y~f~hyp1UfZUBDvPTIVUGpLwLUXBovdJ4QNBm6ES0hk9Oe7F5pmROf6gVHk8jxRx6P7A~vSa771K65VxZd4VsN0P7Dqg4eOtpfcCdAyIEreimS~ehez1tCQ2-cp3znvvhtFSKXBY798VvtIa3IJp0AiIC7I1jXvjyHDDXD7E3Yy~mEM4c4qr3KJBETib6LE~teA1jgBn1YOQ__",
   },
   {
-    icon: Users,
-    title: "Powerful Collaboration",
-    description:
-      "Bring directors, producers, and casting teams together in a shared space where intent is clear and every decision moves the project forward.",
+    name: "Devon Sanders",
+    status: "Callback Scheduled",
+    image:
+      "https://s3-alpha-sig.figma.com/img/d064/8377/85073a18d63950d7acf67b7272dc2c9d?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=WUf0TeQc0lQXWjSp17siL9RA8FTo8~ynUuwrZsUEmNO268jzu17U~TgRkeBOphQzspzEoSbMJPqxaIeFpjkVnLKlDXVdN8J5d9jSHPtV2UEo1c0VbNLLZof68Tu6cn6iVb7VcmfdjV~fJKHuBQP4rKr19-eOboUsSjcAuKLgQ-GxyaghweHFM3Ryp8b-Buu6JTBnSu4X~U7sKadFwcyE2MhnOCZEI8XmEtskz~FjQ8-ZHVOKM3Jj~Xx9gMLNcuYMhK93c~lN9SOMiv1fOj5afX6uX~z7TTZuSbAfJ6S2P6scX8NnftlzQYAz5l58Yg-rW2boa78mbQpGREolmdpWwQ__",
   },
   {
-    icon: Share2,
-    title: "Smart Organisation",
-    description:
-      "Organize talent by projects, roles, and characters. Streamlined and efficient workflows let you focus on the creative decisions that matter.",
-  },
-  {
-    icon: Shield,
-    title: "Security, Compliancy & GDPR",
-    description:
-      "GDPR compliant by design. Enterprise-grade security with EU data hosting. Talent consent management, data retention policies, and audit trails built in.",
+    name: "Marcus Cruz",
+    status: "Tape Reviewed",
+    image:
+      "https://s3-alpha-sig.figma.com/img/3db8/2286/cb590a22677f73cac311cc38d56f15a0?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=UpBhVv7CAnIHYjgudzxLwOb3llXgzg4AcSf0H3mb8ossq3ZN9RgwiywRJgQouEeU51JQFN3S7rORkXsEs1wT37cLh0GsQUGnDwLL56SjWGZI4CJQ1VbbcESrvzq2YtDsyqI9kh~mukfq8TUY6xwdrVr1KbcUubNmXjagl2rG5DTHsSLI7guihw615cR83yk9Y1gs8NtxA8r~lyGCeSq1j7tq-a~lj7juKnJiObYr-4yiq3EpgJEbJh9ONdHjv8kUoZobUkJjtS25uPLpnTqMraZ9TfrjLffevHOxYM4LNYeZKzvDFpQ6ggW24-8z~pxdhKi-oiq5jW-XWehWoenNHw__",
   },
 ];
 
-const platformFeatures = [
-  {
-    icon: Users,
-    title: "Human Talent Curation",
-    description:
-      "Revolutionary casting system for managing actors, roles, and creative talent at scale.",
-  },
-  {
-    icon: Layers,
-    title: "MovieLabs OMC Integration",
-    description:
-      "Built on industry-standard Open Media Creation infrastructure for seamless studio integration.",
-  },
-  {
-    icon: GitBranch,
-    title: "AI-Native Architecture",
-    description:
-      "Auto-generated documentation that stays 100% synchronized with your actual product capabilities.",
-  },
-  {
-    icon: FileCode,
-    title: "skills.md Framework",
-    description:
-      "Machine-readable skill files that define capabilities, preconditions, and expected outcomes.",
-  },
-  {
-    icon: Workflow,
-    title: "Automated Pipelines",
-    description:
-      "CI/CD integration that regenerates AI knowledge on every GitHub or Figma change.",
-  },
-  {
-    icon: Film,
-    title: "Film & TV First",
-    description:
-      "Starting where humans have historically created and managed entire worlds.",
-  },
+const projects = [
+  { name: "Neon Horizon (Sci-Fi)", active: true },
+  { name: "Quiet Echoes (Drama)", active: false },
+  { name: "Apex (Action)", active: false },
+  { name: "The Last Frontier", active: false },
 ];
+
+const filterTags = [
+  { label: "Lead Actress", active: true },
+  { label: "Action Star", active: false },
+  { label: "Screen Guild Member", active: false },
+  { label: "Bilingual", active: false },
+  { label: "Based in London", active: true },
+  { label: "Stunt Trained", active: false },
+  { label: "Highly Rated", active: false },
+  { label: "Available Q3", active: false },
+  { label: "Improv Expert", active: false },
+];
+
+const collaborationImage =
+  "https://s3-alpha-sig.figma.com/img/ef64/bf5d/e4c702f026dd827e2f4926ad16afae24?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Poa~z2xN7QiAVsYwOGvS~qT7ZYlpJxMrxdmZjtirtldmhwgqYB5yRezVsZH1s0PAH0hnHh-46lskFhCiVATLcOolwKG1DAjZiMDQTk-xdGdxkDVgZ5ls5l~DXhDaFaVjzD4pMxS6y0~d7VRkEICW3fX7XRbJSDG8RU5~KJs664qIgBLRxOnwHMwkyLd8eVbajVH13aKwACyl8kyuFdxMMeazY7OGrNd-oF2F40kO~LsdurWWJ2PCxqdKZ9Dn7Fzj2r0dyUNi-QgEwpifYOesLv396WZWd1iJesOAqX5hJJw65mw~HyOCtvWIpPaat~fYDUX8qJjgXwGaNtceY3dCIg__";
+
+function SectionEyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-sm font-semibold uppercase tracking-wider text-[#10b981]">
+      {children}
+    </p>
+  );
+}
 
 export default function FeaturesPage() {
   return (
     <main className="min-h-screen bg-background">
       <Header />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
-        <div className="absolute inset-0 grid-pattern opacity-20" aria-hidden="true" />
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-6">
-            Features
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-balance">
-            <span className="text-foreground">Everything you need to go</span>{" "}
-            <span className="gradient-text">from vision to screen</span>
+      {/* Page hero */}
+      <section className="bg-[#f0fdf4] pt-32 pb-16 sm:pt-36 lg:pt-40 lg:pb-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-4">
+          <SectionEyebrow>Product Features</SectionEyebrow>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#14532d] text-balance">
+            Everything you need to cast with clarity.
           </h1>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-pretty">
-            GoGreenlight gives film and television creators one clear platform to
-            curate talent, collaborate with intent, and keep their creative
-            vision intact from the first idea to the final cut.
+          <p className="text-lg text-[#2f6b4a] leading-relaxed max-w-2xl text-pretty">
+            GoGreenlight brings fragmented talent workflows into one clear
+            platform — so casting teams can collaborate, filter, and decide
+            with confidence.
           </p>
         </div>
       </section>
 
-      {/* Core features */}
-      <section className="relative pb-16 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {coreFeatures.map((feature) => (
-              <div
-                key={feature.title}
-                className="group relative p-8 rounded-2xl border border-border bg-card/50 hover:bg-card hover:border-primary/30 transition-all duration-300"
-              >
-                <div className="flex items-start gap-5">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-semibold text-foreground mb-2">
-                      {feature.title}
-                    </h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Platform capabilities */}
-      <section className="relative pb-16 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Built on an <span className="gradient-text">AI-native</span>{" "}
-              foundation
+      {/* Feature 1 — Clarity over chaos */}
+      <section className="bg-[#f0fdf4] py-24 lg:py-[120px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-16">
+          <div className="max-w-3xl text-center flex flex-col items-center gap-4">
+            <SectionEyebrow>Clarity Over Chaos</SectionEyebrow>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] lg:leading-tight font-extrabold text-[#14532d] text-balance">
+              Consolidate fragmented talent workflows.
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              We begin with the most complex creative asset of all: human talent.
-              By solving casting today, we build the data engine for every
-              creative asset tomorrow.
+            <p className="text-lg text-[#2f6b4a] leading-relaxed max-w-xl text-pretty">
+              View candidate reviews, self-tapes, and physical attributes side
+              by side in a unified index. No more lost emails, scattered
+              spreadsheets, or broken links.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {platformFeatures.map((feature) => (
-              <div
-                key={feature.title}
-                className="group p-6 bg-card border border-border rounded-xl hover:border-primary/50 transition-all duration-300"
-              >
-                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <feature.icon size={20} />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {feature.description}
-                </p>
+          {/* UI mockup */}
+          <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-[280px_1fr] rounded-3xl border border-[#86efac] bg-[#ecfdf5] overflow-hidden shadow-[0_18px_40px_-12px_rgba(16,185,129,0.16)]">
+            <div className="p-8 border-b lg:border-b-0 lg:border-r border-[#86efac] bg-white/60">
+              <h3 className="text-lg font-bold text-[#14532d] mb-6">
+                Casting Projects
+              </h3>
+              <ul className="flex flex-col gap-1">
+                {projects.map((project) => (
+                  <li key={project.name}>
+                    <span
+                      className={`block rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                        project.active
+                          ? "bg-[#a7f3d0]/60 text-[#0f2a1a]"
+                          : "text-[#5f7a6b]"
+                      }`}
+                    >
+                      {project.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-8">
+              <h3 className="text-lg font-bold text-[#14532d] mb-6">
+                Neon Horizon — Lead Candidates
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {candidates.map((candidate) => (
+                  <div
+                    key={candidate.name}
+                    className="rounded-2xl border border-[#d2f4e0] bg-white p-3 shadow-sm"
+                  >
+                    <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#d2f4e0]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={candidate.image || "/placeholder.svg"}
+                        alt={`Headshot of ${candidate.name}`}
+                        crossOrigin="anonymous"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </div>
+                    <p className="mt-3 font-bold text-[#111827]">
+                      {candidate.name}
+                    </p>
+                    <p className="text-sm font-medium text-[#10b981]">
+                      {candidate.status}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative pb-20 lg:pb-28">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-8 lg:p-12">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-              <div className="max-w-xl">
-                <h2 className="text-2xl lg:text-3xl font-bold">
-                  Ready to see it in action?
-                </h2>
-                <p className="mt-4 text-muted-foreground leading-relaxed">
-                  Try the casting platform for free during our beta. No credit
-                  card needed — your feedback shapes what we build next.
+      {/* Feature 2 — Powerful collaboration */}
+      <section className="bg-[#ecfdf5] py-24 lg:py-[120px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-16">
+          <div className="max-w-3xl text-center flex flex-col items-center gap-4">
+            <SectionEyebrow>Powerful Collaboration</SectionEyebrow>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] lg:leading-tight font-extrabold text-[#14532d] text-balance">
+              Directors and producers in absolute sync.
+            </h2>
+            <p className="text-lg text-[#2f6b4a] leading-relaxed max-w-xl text-pretty">
+              Provide real-time commenting privileges to directors,
+              coordinators, and stakeholders. Sync choices immediately across
+              geographical regions.
+            </p>
+          </div>
+
+          <div className="w-full max-w-6xl relative aspect-[1120/540] overflow-hidden rounded-3xl border-2 border-[#86efac] bg-[#d2f4e0] shadow-[0_18px_40px_-12px_rgba(16,185,129,0.16)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={collaborationImage || "/placeholder.svg"}
+              alt="A casting director and producer reviewing candidate self-tapes together on a tablet"
+              crossOrigin="anonymous"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Feature 3 — Smart organization */}
+      <section className="bg-[#dcfce7] py-24 lg:py-[120px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-16">
+          <div className="max-w-3xl text-center flex flex-col items-center gap-4">
+            <SectionEyebrow>Smart Organization</SectionEyebrow>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] lg:leading-tight font-extrabold text-[#14532d] text-balance">
+              Smart filters for complex demands.
+            </h2>
+            <p className="text-lg text-[#2f6b4a] leading-relaxed max-w-xl text-pretty">
+              Filter and tag profiles based on customizable requirements.
+              Organize calls, projects, roles, and schedules cleanly with
+              auto-generated timelines.
+            </p>
+          </div>
+
+          <div className="w-full max-w-6xl rounded-3xl border border-[#86efac] bg-[#ecfdf5] p-8 sm:p-12 shadow-[0_18px_40px_-12px_rgba(16,185,129,0.16)]">
+            <div className="flex flex-wrap justify-center gap-3">
+              {filterTags.map((tag) => (
+                <span
+                  key={tag.label}
+                  className={`rounded-full border border-[#86efac] px-5 py-2.5 text-[15px] font-medium ${
+                    tag.active
+                      ? "bg-[#10b981] text-white"
+                      : "bg-white text-[#14532d]"
+                  }`}
+                >
+                  {tag.label}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-8 pt-6 flex flex-col sm:flex-row items-stretch justify-center gap-6 sm:gap-0">
+              <div className="flex-1 flex flex-col items-center gap-1.5 text-center">
+                <p className="text-3xl font-extrabold text-[#10b981]">
+                  94% Match
+                </p>
+                <p className="text-sm text-[#2f6b4a]">
+                  Avg. compatibility algorithm rating
                 </p>
               </div>
-              <a
-                href="https://app.gogreenlight.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex-shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all glow"
-              >
-                Go to the casting platform
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
+              <div
+                className="hidden sm:block w-px bg-[#86efac] self-stretch"
+                aria-hidden="true"
+              />
+              <div className="flex-1 flex flex-col items-center gap-1.5 text-center">
+                <p className="text-3xl font-extrabold text-[#14532d]">1.2s</p>
+                <p className="text-sm text-[#2f6b4a]">
+                  Query time across 500k+ global profiles
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature 4 — Security & GDPR */}
+      <section className="bg-[#dcfce7] py-24 lg:py-[120px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-16">
+          <div className="max-w-3xl text-center flex flex-col items-center gap-4">
+            <SectionEyebrow>Security, Compliance &amp; GDPR</SectionEyebrow>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] lg:leading-tight font-extrabold text-[#14532d] text-balance">
+              Highly sensitive data. Completely secure.
+            </h2>
+            <p className="text-lg text-[#2f6b4a] leading-relaxed max-w-xl text-pretty">
+              Protect sensitive personal data. Secure legal releases, NDA
+              distributions, and storage compliance protocols out of the box
+              with military-grade encryption.
+            </p>
+          </div>
+
+          <div className="w-full max-w-xl rounded-2xl border border-[#86efac] bg-[#ecfdf5] p-10 flex flex-col items-center gap-6 text-center shadow-[0_18px_40px_-12px_rgba(16,185,129,0.16)]">
+            <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#10b981]/10 p-4">
+              <Image
+                src="/figma/circle-x.svg"
+                alt=""
+                width={40}
+                height={40}
+                aria-hidden="true"
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-2xl font-bold text-[#14532d]">
+                GDPR Compliant &amp; SOC2 Ready
+              </h3>
+              <p className="text-sm text-[#2f6b4a] leading-relaxed max-w-sm">
+                Your actor database and agency agreements are stored in highly
+                secure, isolated data vaults. We ensure complete privacy
+                controls.
+              </p>
             </div>
           </div>
         </div>
