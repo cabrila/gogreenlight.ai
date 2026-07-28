@@ -99,6 +99,13 @@
     color: hsl(var(--foreground));
   }
 
+  /* Keep html/body light on pages that opt into the light theme, so the
+     dark default doesn't show through on overscroll. */
+  body:has(.theme-light),
+  html:has(.theme-light) {
+    background-color: hsl(138 76% 97%);
+  }
+
   /* The partner logo art is built for dark backgrounds, so darken it here. */
   .theme-light .partner-logo {
     opacity: 1;
