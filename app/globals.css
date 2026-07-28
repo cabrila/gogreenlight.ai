@@ -73,28 +73,58 @@
 
   /*
    * Scoped light theme for marketing subpages (e.g. /features).
-   * The site is dark by default, so this remaps the design tokens to the
-   * light green brand palette for any subtree it wraps — including shared
-   * components like Header and Footer.
+   *
+   * Colour values come from the Figma "Gogreenlight Design System" file.
+   * That file publishes no paint styles, so these are the raw values of the
+   * bound colour variables read off the design-system frames. The site is
+   * dark by default, so this remaps the semantic tokens for any subtree it
+   * wraps — including shared components like Header and Footer.
    */
   .theme-light {
-    --background: 138 76% 97%; /* #f0fdf4 */
-    --foreground: 140 61% 20%; /* #14532d */
-    --card: 0 0% 100%;
-    --card-foreground: 140 61% 20%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 140 61% 20%;
-    --primary: 160 84% 39%; /* #10b981 */
+    /* Design system palette */
+    --ds-canvas: 209 39% 95%; /* #edf2f7 */
+    --ds-surface: 0 0% 100%; /* #ffffff */
+    --ds-surface-muted: 0 0% 91%; /* #e7e7e7 */
+    --ds-surface-subtle: 0 0% 95%; /* #f3f3f3 */
+    --ds-text-strong: 0 0% 11%; /* #1b1b1b */
+    --ds-text: 180 1% 21%; /* #363737 */
+    --ds-text-muted: 180 0% 43%; /* #6d6e6e */
+    --ds-text-subtle: 180 0% 54%; /* #888989 */
+    --ds-border: 0 0% 72%; /* #b8b8b8 */
+    --ds-border-soft: 0 0% 91%; /* #e7e7e7 */
+    --ds-green-50: 93 64% 90%; /* #e4f6d5 */
+    --ds-green-100: 140 33% 88%; /* #d5eadc */
+    --ds-green-200: 140 33% 75%; /* #abd5b9 */
+    --ds-green-300: 141 32% 63%; /* #82bf97 */
+    --ds-green-600: 141 53% 38%; /* #2e9551 */
+    --ds-green-700: 140 53% 31%; /* #257741 */
+    --ds-green-800: 141 52% 23%; /* #1c5931 */
+    --ds-green-900: 140 54% 15%; /* #123c20 */
+    --ds-amber-100: 35 90% 83%; /* #fbdbae */
+    --ds-amber-500: 35 92% 58%; /* #f6a434 */
+    --ds-red-500: 359 100% 65%; /* #ff4d4f */
+    --ds-teal-600: 173 94% 27%; /* #048474 */
+
+    /* Semantic tokens mapped onto the design system */
+    --background: var(--ds-canvas);
+    --foreground: var(--ds-text-strong);
+    --card: var(--ds-surface);
+    --card-foreground: var(--ds-text);
+    --popover: var(--ds-surface);
+    --popover-foreground: var(--ds-text);
+    --primary: var(--ds-green-600);
     --primary-foreground: 0 0% 100%;
-    --accent: 160 84% 39%;
+    --accent: var(--ds-green-600);
     --accent-foreground: 0 0% 100%;
-    --secondary: 141 79% 85%; /* #a7f3d0 */
-    --secondary-foreground: 140 61% 20%;
-    --muted: 141 78% 93%; /* #dcfce7 */
-    --muted-foreground: 152 39% 30%; /* #2f6b4a */
-    --border: 142 77% 73%; /* #86efac */
-    --input: 142 77% 73%;
-    --ring: 160 84% 39%;
+    --secondary: var(--ds-surface-muted);
+    --secondary-foreground: var(--ds-text);
+    --muted: var(--ds-surface-subtle);
+    --muted-foreground: var(--ds-text-muted);
+    --destructive: var(--ds-red-500);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--ds-border);
+    --input: var(--ds-border);
+    --ring: var(--ds-green-600);
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
@@ -103,7 +133,7 @@
      dark default doesn't show through on overscroll. */
   body:has(.theme-light),
   html:has(.theme-light) {
-    background-color: hsl(138 76% 97%);
+    background-color: hsl(209 39% 95%); /* #edf2f7 */
   }
 
   /* The partner logo art is built for dark backgrounds, so darken it here. */

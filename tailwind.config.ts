@@ -48,6 +48,38 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        /*
+         * GoGreenlight Design System tokens, mirrored from the Figma
+         * "Gogreenlight Design System" file (bound colour variables).
+         */
+        ds: {
+          canvas: "hsl(var(--ds-canvas))",
+          surface: "hsl(var(--ds-surface))",
+          "surface-muted": "hsl(var(--ds-surface-muted))",
+          "surface-subtle": "hsl(var(--ds-surface-subtle))",
+          strong: "hsl(var(--ds-text-strong))",
+          text: "hsl(var(--ds-text))",
+          muted: "hsl(var(--ds-text-muted))",
+          subtle: "hsl(var(--ds-text-subtle))",
+          line: "hsl(var(--ds-border))",
+          "line-soft": "hsl(var(--ds-border-soft))",
+          green: {
+            50: "hsl(var(--ds-green-50))",
+            100: "hsl(var(--ds-green-100))",
+            200: "hsl(var(--ds-green-200))",
+            300: "hsl(var(--ds-green-300))",
+            600: "hsl(var(--ds-green-600))",
+            700: "hsl(var(--ds-green-700))",
+            800: "hsl(var(--ds-green-800))",
+            900: "hsl(var(--ds-green-900))",
+          },
+          amber: {
+            100: "hsl(var(--ds-amber-100))",
+            500: "hsl(var(--ds-amber-500))",
+          },
+          red: "hsl(var(--ds-red-500))",
+          teal: "hsl(var(--ds-teal-600))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
